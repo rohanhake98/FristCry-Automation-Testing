@@ -1,0 +1,59 @@
+{
+  "baseUrl": "https://www.firstcry.com",
+  "girlFashionUrl": "https://www.firstcry.com/clothes-and-shoes/6/0/0?gender=girl,unisex&sort=bestseller&ref2=menu_dd_catlanding",
+  "staticExpectations": {
+    "expectedSectionHeading": "bestsellers In Baby & Kids Clothes & Shoes",
+    "expectedTitleKeywords": ["Clothes", "Shoes", "FirstCry"]
+  },
+  "searchTestData": {
+    "invalidKeyword": "zzqv_no_product_7291",
+    "emptyKeyword": "",
+    "validKeyword": "girl frock"
+  },
+  "parameterizedGenderFilters": [
+    {
+      "testCaseId": "TC_GIRL_04_05_A",
+      "gender": "girl,unisex",
+      "sort": "bestseller",
+      "expectedUrlParam": "gender=girl,unisex",
+      "targetFilterLabel": "Girl"
+    },
+    {
+      "testCaseId": "TC_GIRL_04_05_B",
+      "gender": "boy,unisex",
+      "sort": "bestseller",
+      "expectedUrlParam": "gender=boy,unisex",
+      "targetFilterLabel": "Boy"
+    }
+  ],
+  "guestRoutes": [
+    {
+      "testCaseId": "TC_GIRL_04_06_01",
+      "module": "Girl Fashion",
+      "url": "https://www.firstcry.com/clothes-and-shoes/6/0/0?gender=girl,unisex&sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Clothes"
+    },
+    {
+      "testCaseId": "TC_GIRL_04_06_02",
+      "module": "Boy Fashion",
+      "url": "https://www.firstcry.com/clothes-and-shoes/6/0/0?gender=boy,unisex&sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Clothes"
+    },
+    {
+      "testCaseId": "TC_GIRL_04_06_03",
+      "module": "Toys",
+      "url": "https://www.firstcry.com/toys-and-gaming/5/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Toys"
+    },
+    {
+      "testCaseId": "TC_GIRL_04_06_04",
+      "module": "FirstCry Home",
+      "url": "https://www.firstcry.com/",
+      "expectedStatus": 200,
+      "expectedTitleContains": "FirstCry"
+    }
+  ]
+}

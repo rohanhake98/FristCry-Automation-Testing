@@ -1,0 +1,17 @@
+caseId,module,url,expectedStatus,expectedTitleContains,expectedHeadingContains
+TC_HOME_01_01,Homepage,https://www.firstcry.com/,200,FirstCry.com,FirstCry India
+TC_SEARCH_02_01,Search,"https://www.firstcry.com/baby-strollers-and-prams/7/44?sort=popularity&q=ard-baby%20stroller&ref2=q_ard_baby%20stroller&asid=635",200,Baby Strollers & Prams,Baby Strollers & Prams
+TC_GIRL_04_01,Girl Fashion,"https://www.firstcry.com/clothes-and-shoes/6/0/0?gender=girl,unisex&sort=bestseller&ref2=menu_dd_catlanding",200,Clothes & Shoes,bestsellers In Baby & Kids Clothes & Shoes
+TC_FOOTWEAR_05_01,Footwear,"https://www.firstcry.com/clothes-and-shoes/6/170/0?sort=bestseller&ref2=menu_dd_catlanding",200,Clothes & Shoes,bestsellers In Baby & Kids Clothes & Shoes
+TC_TOYS_06_01,Toys,"https://www.firstcry.com/toys-and-gaming/5/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Toys,Best Baby & Kids Toys
+TC_DIAPER_07_01,Diapering,"https://www.firstcry.com/diapering/1/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Diapering,Best Diapering Products
+TC_GEAR_08_01,Gear,"https://www.firstcry.com/baby-gear/7/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Baby Gear,Best Baby Gear Products
+TC_FEEDING_09_01,Feeding,"https://www.firstcry.com/feeding-and-nursing/2/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Feeding & Nursing,Best Feeding & Nursing Products
+TC_BATH_10_01,Bath,"https://www.firstcry.com/bath-and-skincare/3/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Bath & Skin Care,Best Bath & Skin Care Products
+TC_NURSERY_11_01,Nursery,"https://www.firstcry.com/nursery/8/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Nursery,Best Nursery Products
+TC_MOMS_12_01,Moms,"https://www.firstcry.com/moms-and-maternity/21/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Moms & Maternity,Best Moms & Maternity Products
+TC_HEALTH_13_01,Health & Safety,"https://www.firstcry.com/health-and-safety/4/0/0?sort=bestseller&ref2=menu_dd_catlanding",200,Best Health & Safety,Best Health & Safety Products
+TC_BOUTIQUES_14_01,Boutiques,"https://www.firstcry.com/boutiques?ref2=menu_dd_catlanding",200,FirstCry Premium Boutiques,TODAY'S BOUTIQUES
+TC_OFFERS_15_01,Offers,"https://www.firstcry.com/topoffers?moid=53063&discount=50-62&gender=boy,unisex&ref2=menu_dd_boy-fashion_mom-of-all-sales_V",200,Curated Style For You!,Curated Style For You!
+TC_STORE_32_01,Store Locator,https://www.firstcry.com/store-locator?ref2=topstrip,200,Find a Store Near You,FirstCry Stores Near You
+TC_PRODUCT_34_01,Product Details,https://www.firstcry.com/babyhug/babyhug-premium-reversible-waterproof-floor-mat-6-ft-x-5-ft-thickness-8-mm-education-theme-colorful-learn-and-play-mat-soft-foam-mat-baby-massage-easy-to-carry-and-fold-0-12-years-bis-certified/16310907/product-detail,200,Babyhug Premium Reversible Waterproof Floor mat,Babyhug Premium Reversible Waterproof Floor mat

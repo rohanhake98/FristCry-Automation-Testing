@@ -1,0 +1,47 @@
+{
+  "baseUrl": "https://www.firstcry.com/",
+  "mainCategory": {
+    "label": "Girl Fashion",
+    "urlPath": "/clothes-and-shoes/6/0/0",
+    "expectedHeading": "bestsellers In Baby & Kids Clothes & Shoes",
+    "activeGenderTags": ["Girl", "Unisex"]
+  },
+  "entryPaths": [
+    {
+      "name": "Main Girl Fashion tab",
+      "type": "main"
+    },
+    {
+      "name": "Frocks & Dresses submenu",
+      "type": "subcategory",
+      "subcategory": "Frocks & Dresses"
+    }
+  ],
+  "subcategories": [
+    {
+      "label": "Frocks & Dresses",
+      "hrefMarker": "menu_dd_girl-fashion_frocks-and-dresses_H",
+      "urlPath": "/frocks-and-dresses/",
+      "expectedHeading": "Frocks & Dresses"
+    },
+    {
+      "label": "Sets & Suits",
+      "hrefMarker": "menu_dd_girl-fashion_sets-and-suits_H",
+      "urlPath": "/sets-and--suits/",
+      "expectedHeading": "Sets & Suits"
+    },
+    {
+      "label": "Footwear",
+      "hrefMarker": "menu_dd_girl-fashion_footwear_H",
+      "urlPath": "/footwear/",
+      "expectedHeading": "Footwear"
+    },
+    {
+      "label": "Ethnic Wear",
+      "hrefMarker": "menu_dd_girl-fashion_ethnic-wear_H",
+      "urlPath": "/ethnic-wear/",
+      "expectedHeading": "Ethnic Wear"
+    }
+  ],
+  "responsiveWidths": [1366, 1024]
+}
