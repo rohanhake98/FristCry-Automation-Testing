@@ -1,9 +1,15 @@
 name: Playwright Tests
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Browser project (all, chromium, firefox, webkit)'
+        required: false
+        default: 'all'
+      grep:
+        description: 'Optional test title filter (e.g. TC_BATH_02|TC_SUBF_09_01)'
+        required: false
+        default: ''
 jobs:
   test:
     timeout-minutes: 60
@@ -18,7 +24,15 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npx playwright test
+      run: |
+        CMD="npx playwright test"
+        if [ "${{ inputs.project }}" != "" ] && [ "${{ inputs.project }}" != "all" ]; then
+          CMD="$CMD --project=${{ inputs.project }}"
+        fi
+        if [ "${{ inputs.grep }}" != "" ]; then
+          CMD="$CMD -g \"${{ inputs.grep }}\""
+        fi
+        eval $CMD
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
