@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40" role="img" aria-label="FirstCry QA">
+  <defs>
+    <linearGradient id="fcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B35" />
+      <stop offset="100%" stop-color="#F7931E" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="32" height="32" rx="8" fill="url(#fcGrad)" />
+  <path d="M12 20l4.2 4.2L25 15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="42" y="21" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="currentColor">FirstCry QA</text>
+  <text x="42" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#8892A0">E2E BDD &amp; Playwright</text>
+</svg>
