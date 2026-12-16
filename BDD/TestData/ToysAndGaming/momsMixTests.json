@@ -1,0 +1,43 @@
+{
+  "momsUrl": "https://www.firstcry.com/moms-and-maternity/21/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+  "expectedTitleFragment": "Moms & Maternity",
+  "expectedHeading": "Best Moms & Maternity Products",
+  "expectedPathFragment": "/moms-and-maternity/21/0/0",
+  "expectedSortParam": "sort=bestseller",
+  "unsupportedSearchTerm": "zzqv_no_product_7291",
+  "expectedDefectBodyText": "Looks like something went wrong",
+  "expectedCartCount": "0",
+  "expectedCheckoutHost": "checkout.firstcry.com/pay",
+  "guestRoutes": [
+    {
+      "routeKey": "homepage",
+      "module": "Homepage",
+      "url": "https://www.firstcry.com/",
+      "expectedTitleFragment": "Baby Products Online India"
+    },
+    {
+      "routeKey": "moms",
+      "module": "Moms",
+      "url": "https://www.firstcry.com/moms-and-maternity/21/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedTitleFragment": "Best Moms & Maternity products"
+    },
+    {
+      "routeKey": "health_and_safety",
+      "module": "Health & Safety",
+      "url": "https://www.firstcry.com/health-and-safety/4/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedTitleFragment": "Best Health & Safety products"
+    },
+    {
+      "routeKey": "store_locator",
+      "module": "Store Locator",
+      "url": "https://www.firstcry.com/store-locator?ref2=topstrip",
+      "expectedTitleFragment": "FirstCry"
+    },
+    {
+      "routeKey": "product_details",
+      "module": "Product Details",
+      "url": "https://www.firstcry.com/babyhug/babyhug-premium-reversible-waterproof-floor-mat-pack-of-1/16310907/product-detail",
+      "expectedTitleFragment": "Babyhug Premium Reversible Waterproof Floor mat"
+    }
+  ]
+}

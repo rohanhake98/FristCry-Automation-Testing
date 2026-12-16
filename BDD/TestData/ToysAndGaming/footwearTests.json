@@ -1,0 +1,22 @@
+{
+  "footwearUrl": "https://www.firstcry.com/clothes-and-shoes/6/170/0?sort=bestseller&ref2=menu_dd_catlanding",
+  "expectedTitleFragment": "Clothes & Shoes",
+  "expectedPathFragment": "/clothes-and-shoes/6/170/0",
+  "expectedHeadingFragment": "Clothes & Shoes",
+  "expectedActiveSubcategory": "Footwear",
+  "invalidPincodes": ["000000", ""],
+  "boundaryPincodes": {
+    "fiveDigit": "40000",
+    "sixDigit": "400001",
+    "sevenDigit": "4000012"
+  },
+  "expectedPincodeError": "Please Enter Valid Pincode",
+  "parametricBrands": [
+    { "brandName": "Pine Kids", "expectedHashFragment": "brand@" },
+    { "brandName": "Cute Walk by Babyhug", "expectedHashFragment": "brand@" }
+  ],
+  "parametricSort": {
+    "label": "Discount",
+    "expectedHashFragment": "sort=HighestDiscount"
+  }
+}
