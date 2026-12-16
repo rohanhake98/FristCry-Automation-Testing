@@ -1,0 +1,12 @@
+{
+  "route": {
+    "caseId": "TC_HOME_01_01",
+    "module": "Homepage",
+    "url": "https://www.firstcry.com/",
+    "expectedStatus": 200,
+    "expectedTitleContains": "FirstCry.com",
+    "expectedHeadingContains": "FirstCry India"
+  },
+  "expectedPincode": "411004",
+  "expectedTitle": "Baby Products Online India"
+}

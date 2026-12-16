@@ -1,0 +1,42 @@
+{
+  "catalogUrl": "https://www.firstcry.com/clothes-and-shoes/6/0/0?gender=girl,unisex&sort=bestseller&ref2=menu_dd_catlanding",
+  "expectedStatus": 200,
+  "expectedTitleContains": "Best Selling Clothes & Shoes",
+  "expectedHeadingContains": "bestsellers In Baby & Kids Clothes & Shoes",
+  "expectedActiveGenders": ["Girl", "Unisex"],
+  "genderFacetValues": {
+    "Girl": "female",
+    "Unisex": "both"
+  },
+  "genderModes": {
+    "Girl only": ["Girl"],
+    "Unisex only": ["Unisex"],
+    "Girl + Unisex": ["Girl", "Unisex"]
+  },
+  "sampleCategories": [
+    {
+      "datasetCategory": "Frocks",
+      "filterLabel": "Frocks and Dresses",
+      "facetValue": "168",
+      "productPattern": "frock|dress"
+    },
+    {
+      "datasetCategory": "Sets & Suits",
+      "filterLabel": "Sets & Suits",
+      "facetValue": "166",
+      "productPattern": "top.*(pant|jean)|(pant|jean).*top|set|suit"
+    },
+    {
+      "datasetCategory": "Shoes/Boots",
+      "filterLabel": "Footwear",
+      "facetValue": "170",
+      "productPattern": "shoe|boot|footwear|sandal|clog|slipper|flip|sneaker|flat|heel|belli|ballerina|moccasin|loafer|bootie|jutti"
+    },
+    {
+      "datasetCategory": "Skirts/Jeans",
+      "filterLabel": "Shorts, Skirts & Jeans",
+      "facetValue": "221",
+      "productPattern": "short|skirt|jean"
+    }
+  ]
+}

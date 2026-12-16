@@ -1,0 +1,150 @@
+{
+  "baseUrl": "https://www.firstcry.com/",
+  "invalidKeyword": "zzqv_no_product_7291",
+  "validSearch": {
+    "url": "https://www.firstcry.com/baby-strollers-and-prams/7/44?sort=popularity&q=ard-baby%20stroller&ref2=q_ard_baby%20stroller&asid=635",
+    "expectedStatus": 200,
+    "expectedTitleContains": "Baby Strollers & Prams",
+    "expectedHeadingContains": "Baby Strollers & Prams",
+    "queryContains": "baby stroller",
+    "sort": "popularity"
+  },
+  "knownDefect": {
+    "id": "DF_SEARCH_01",
+    "errorText": "Looks like something went wrong"
+  },
+  "cartBoundary": {
+    "expectedCount": 0,
+    "expectedHost": "checkout.firstcry.com"
+  },
+  "guestRoutes": [
+    {
+      "caseId": "TC_HOME_01_01",
+      "module": "Homepage",
+      "url": "https://www.firstcry.com/",
+      "expectedStatus": 200,
+      "expectedTitleContains": "FirstCry.com",
+      "expectedHeadingContains": "FirstCry India"
+    },
+    {
+      "caseId": "TC_SEARCH_02_01",
+      "module": "Search",
+      "url": "https://www.firstcry.com/baby-strollers-and-prams/7/44?sort=popularity&q=ard-baby%20stroller&ref2=q_ard_baby%20stroller&asid=635",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Baby Strollers & Prams",
+      "expectedHeadingContains": "Baby Strollers & Prams"
+    },
+    {
+      "caseId": "TC_GIRL_04_01",
+      "module": "Girl Fashion",
+      "url": "https://www.firstcry.com/clothes-and-shoes/6/0/0?gender=girl,unisex&sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Clothes & Shoes",
+      "expectedHeadingContains": "bestsellers In Baby & Kids Clothes & Shoes"
+    },
+    {
+      "caseId": "TC_FOOTWEAR_05_01",
+      "module": "Footwear",
+      "url": "https://www.firstcry.com/clothes-and-shoes/6/170/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Clothes & Shoes",
+      "expectedHeadingContains": "bestsellers In Baby & Kids Clothes & Shoes"
+    },
+    {
+      "caseId": "TC_TOYS_06_01",
+      "module": "Toys",
+      "url": "https://www.firstcry.com/toys-and-gaming/5/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Toys",
+      "expectedHeadingContains": "Best Baby & Kids Toys"
+    },
+    {
+      "caseId": "TC_DIAPER_07_01",
+      "module": "Diapering",
+      "url": "https://www.firstcry.com/diapering/1/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Diapering",
+      "expectedHeadingContains": "Best Diapering Products"
+    },
+    {
+      "caseId": "TC_GEAR_08_01",
+      "module": "Gear",
+      "url": "https://www.firstcry.com/baby-gear/7/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Baby Gear",
+      "expectedHeadingContains": "Best Baby Gear Products"
+    },
+    {
+      "caseId": "TC_FEEDING_09_01",
+      "module": "Feeding",
+      "url": "https://www.firstcry.com/feeding-and-nursing/2/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Feeding & Nursing",
+      "expectedHeadingContains": "Best Feeding & Nursing Products"
+    },
+    {
+      "caseId": "TC_BATH_10_01",
+      "module": "Bath",
+      "url": "https://www.firstcry.com/bath-and-skincare/3/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Bath & Skin Care",
+      "expectedHeadingContains": "Best Bath & Skin Care Products"
+    },
+    {
+      "caseId": "TC_NURSERY_11_01",
+      "module": "Nursery",
+      "url": "https://www.firstcry.com/nursery/8/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Nursery",
+      "expectedHeadingContains": "Best Nursery Products"
+    },
+    {
+      "caseId": "TC_MOMS_12_01",
+      "module": "Moms",
+      "url": "https://www.firstcry.com/moms-and-maternity/21/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Moms & Maternity",
+      "expectedHeadingContains": "Best Moms & Maternity Products"
+    },
+    {
+      "caseId": "TC_HEALTH_13_01",
+      "module": "Health & Safety",
+      "url": "https://www.firstcry.com/health-and-safety/4/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Best Health & Safety",
+      "expectedHeadingContains": "Best Health & Safety Products"
+    },
+    {
+      "caseId": "TC_BOUTIQUES_14_01",
+      "module": "Boutiques",
+      "url": "https://www.firstcry.com/boutiques?ref2=menu_dd_catlanding",
+      "expectedStatus": 200,
+      "expectedTitleContains": "FirstCry Premium Boutiques",
+      "expectedHeadingContains": "TODAY'S BOUTIQUES"
+    },
+    {
+      "caseId": "TC_OFFERS_15_01",
+      "module": "Offers",
+      "url": "https://www.firstcry.com/topoffers?moid=53063&discount=50-62&gender=boy,unisex&ref2=menu_dd_boy-fashion_mom-of-all-sales_V",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Curated Style For You!",
+      "expectedHeadingContains": "Curated Style For You!"
+    },
+    {
+      "caseId": "TC_STORE_32_01",
+      "module": "Store Locator",
+      "url": "https://www.firstcry.com/store-locator?ref2=topstrip",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Find a Store Near You",
+      "expectedHeadingContains": "FirstCry Stores Near You"
+    },
+    {
+      "caseId": "TC_PRODUCT_34_01",
+      "module": "Product Details",
+      "url": "https://www.firstcry.com/babyhug/babyhug-premium-reversible-waterproof-floor-mat-6-ft-x-5-ft-thickness-8-mm-education-theme-colorful-learn-and-play-mat-soft-foam-mat-baby-massage-easy-to-carry-and-fold-0-12-years-bis-certified/16310907/product-detail",
+      "expectedStatus": 200,
+      "expectedTitleContains": "Babyhug Premium Reversible Waterproof Floor mat",
+      "expectedHeadingContains": "Babyhug Premium Reversible Waterproof Floor mat"
+    }
+  ]
+}
