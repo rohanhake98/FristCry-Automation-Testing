@@ -1,0 +1,26 @@
+{
+  "clubUrl": "https://www.firstcry.com/club?ref2=menu_dd_catlanding",
+  "faqsUrl": "https://www.firstcry.com/club/faqs",
+  "expectedTitleFragment": "FirstCry Club",
+  "expectedPathFragment": "/club",
+  "expectedPlanPrices": {
+    "threeMonth": "259",
+    "sixMonth": "511",
+    "twelveMonth": "942"
+  },
+  "expectedBenefitCount": 9,
+  "expectedBrandOfferCount": 32,
+  "expectedEmptyCouponError": "Apply Coupon code",
+  "expectedErrorBorderClass": "ErrMsgBrdr",
+  "sliderBounds": {
+    "min": "1000",
+    "max": "9000",
+    "belowMin": "500",
+    "aboveMax": "15000"
+  },
+  "planSkus": {
+    "threeMonth": "8000000",
+    "sixMonth": "8000003",
+    "twelveMonth": "8000001"
+  }
+}

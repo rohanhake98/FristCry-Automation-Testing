@@ -1,0 +1,33 @@
+{
+  "franchiseeUrl": "https://www.firstcry.com/franchisee?ref2=fcdsk_bottomstrip_franchisee",
+  "expectedTitleFragment": "FirstCry.com Franchise",
+  "expectedPathFragment": "/franchisee",
+  "expectedHeading": "Franchisee",
+  "expectedPhonePrefix": "+91",
+  "emptyErrors": {
+    "firstName": "Please enter first name.",
+    "lastName": "Please enter last name.",
+    "pincode": "Please enter pincode.",
+    "mobile": "Please enter Mobile No.",
+    "email": "Please Enter Email Address",
+    "enquiryType": "Please Select Enquiry Type",
+    "comment": "Please describe yourself",
+    "aboutUs": "Please select source medium",
+    "captcha": "Please Enter Captcha"
+  },
+  "boundaryInputs": {
+    "overPin": "12345678",
+    "expectedPinValue": "123456",
+    "overMobile": "123456789012",
+    "expectedMobileValue": "1234567890",
+    "expectedMobileErr": "Please provide correct mobile No."
+  },
+  "parametricOptions": {
+    "lookingForFranchisee": "Looking for Franchisee",
+    "haveSpaceToRent": "Have space to rent",
+    "firstcryStore": "Firstcry Store",
+    "babyhugStore": "Babyhug Store",
+    "firstcryCapitalFragment": "50 to 70 Lakhs",
+    "babyhugCapitalFragment": "35 to 50 Lakhs"
+  }
+}

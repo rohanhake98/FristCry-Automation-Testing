@@ -1,0 +1,19 @@
+{
+  "toysUrl": "https://www.firstcry.com/toys-and-gaming/5/0/0?sort=bestseller&ref2=menu_dd_catlanding",
+  "expectedTitleFragment": "Best Toys for Baby & Kids",
+  "expectedPathFragment": "/toys-and-gaming/5/0/0",
+  "expectedHeading": "Best Baby & Kids Toys",
+  "expectedInitialCardCount": 20,
+  "expectedScrolledCardCount": 40,
+  "negativeBrandQueries": ["NoSuchToy999", "@@@###"],
+  "recoveryBrandQuery": "Ratnas",
+  "narrowCollectionLabel": "Only On FC",
+  "parametricSkill": {
+    "skillLabel": "Motor Skills",
+    "expectedHashFragment": "skill"
+  },
+  "parametricSort": {
+    "label": "Top Rated",
+    "expectedHashFragment": "sort=Rating"
+  }
+}

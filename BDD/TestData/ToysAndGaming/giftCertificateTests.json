@@ -1,0 +1,20 @@
+{
+  "giftUrl": "https://www.firstcry.com/firstcry_gift_certificate",
+  "expectedTitleFragment": "Gift Certificate",
+  "expectedPathFragment": "/firstcry_gift_certificate",
+  "expectedPresetCount": 16,
+  "expectedInitialCardsPerSection": 3,
+  "expectedExpandedCardsPerSection": 6,
+  "nonNumericInputs": ["abc", "@#$"],
+  "boundaryValues": {
+    "belowMin": "99",
+    "exactMin": "100",
+    "exactMax": "15000",
+    "aboveMax": "15001",
+    "overLength": "123456",
+    "expectedMaxLength": 5,
+    "expectedMinError": "The Minimum amount is ₹100",
+    "expectedMaxError": "The Maximum amount limit is ₹15000"
+  },
+  "expectedGuestTabRedirectFragment": "/m/login"
+}
