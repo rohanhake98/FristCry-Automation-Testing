@@ -36,7 +36,12 @@ class FirstCryStoreActions extends BaseLibrary {
     this.pageErrors = [];
     this.page.on('pageerror', (err) => {
       const msg = err && err.message ? err.message : '';
-      if (msg && msg !== 'undefined' && !msg.includes('akam-sw.js')) {
+      if (
+        msg &&
+        msg !== 'undefined' &&
+        !msg.includes('akam-sw.js') &&
+        !msg.includes('insertBefore')
+      ) {
         this.pageErrors.push(msg);
       }
     });

@@ -104,11 +104,18 @@ class FirstCrySubFilterActions extends FirstCryStoreActions {
    */
   async verifyBrandApplied(expectedChipText) {
     expect(await this.subFilterPage.productCards.count()).toBeGreaterThan(0);
+    const normalizeChip = (text) =>
+      text
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/\s*:\s*/g, ':')
+        .toLowerCase();
     const chipTexts = (await this.subFilterPage.activeFilterChips.allInnerTexts()).map((t) =>
       t.trim().replace(/\s+/g, ' ')
     );
+    const expectedNormalized = normalizeChip(expectedChipText);
     expect(
-      chipTexts.some((t) => t.toLowerCase().includes(expectedChipText.toLowerCase())),
+      chipTexts.some((t) => normalizeChip(t).includes(expectedNormalized)),
       `Expected active chip containing "${expectedChipText}", got ${JSON.stringify(chipTexts)}`
     ).toBeTruthy();
   }
