@@ -1,0 +1,26 @@
+{
+  "bath": {
+    "name": "Bath",
+    "url": "https://www.firstcry.com/bath-and-skin-care/9/0/0?sort=bestseller&ref2=menu_dd_catlanding"
+  },
+  "gear": {
+    "name": "Gear",
+    "url": "https://www.firstcry.com/baby-gear/7/0/0?sort=bestseller&ref2=menu_dd_catlanding"
+  },
+  "health": {
+    "name": "Health",
+    "url": "https://www.firstcry.com/health-and-safety/10/0/0?sort=bestseller&ref2=menu_dd_catlanding"
+  },
+  "moms": {
+    "name": "Moms",
+    "url": "https://www.firstcry.com/moms-and-maternity/22/0/0?sort=bestseller&ref2=menu_dd_catlanding"
+  },
+  "nursery": {
+    "name": "Nursery",
+    "url": "https://www.firstcry.com/nursery/8/0/0?sort=bestseller&ref2=menu_dd_catlanding"
+  },
+  "boutiques": {
+    "name": "Boutiques",
+    "url": "https://www.firstcry.com/boutiques"
+  }
+}

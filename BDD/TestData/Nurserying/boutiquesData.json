@@ -1,0 +1,9 @@
+{
+  "boutiquesUrl": "https://www.firstcry.com/boutiques",
+  "validSearchKeywords": [
+    "frock"
+  ],
+  "negativeSearchInputs": {
+    "specialChars": "@#$%^&*"
+  }
+}
