@@ -1,0 +1,205 @@
+[
+  {
+    "Data_ID": "VALID_01",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "baby diapers",
+    "Expected_Behavior": "Relevant diaper products are displayed."
+  },
+  {
+    "Data_ID": "VALID_02",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "Pampers",
+    "Expected_Behavior": "Relevant Pampers brand/product results are displayed."
+  },
+  {
+    "Data_ID": "VALID_03",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "baby clothing",
+    "Expected_Behavior": "Relevant baby clothing products are displayed."
+  },
+  {
+    "Data_ID": "VALID_04",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "feeding bottle",
+    "Expected_Behavior": "Relevant feeding bottle products are displayed."
+  },
+  {
+    "Data_ID": "VALID_05",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "toys",
+    "Expected_Behavior": "Relevant toy products are displayed."
+  },
+  {
+    "Data_ID": "VALID_06",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "Johnson's baby",
+    "Expected_Behavior": "Relevant brand/product results are displayed."
+  },
+  {
+    "Data_ID": "VALID_07",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "newborn essentials",
+    "Expected_Behavior": "Relevant newborn essentials are displayed."
+  },
+  {
+    "Data_ID": "VALID_08",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "cotton frock",
+    "Expected_Behavior": "Relevant clothing products are displayed."
+  },
+  {
+    "Data_ID": "VALID_09",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "stroller",
+    "Expected_Behavior": "Relevant stroller products are displayed."
+  },
+  {
+    "Data_ID": "VALID_10",
+    "Scenario": "TS_Search_02",
+    "Input_Type": "Valid search term",
+    "Search_Query": "baby skincare",
+    "Expected_Behavior": "Relevant baby skincare products are displayed."
+  },
+  {
+    "Data_ID": "EMPTY_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Empty query",
+    "Search_Query": "(blank)",
+    "Expected_Behavior": "Empty query is not submitted as malformed search; validation appears or current page remains."
+  },
+  {
+    "Data_ID": "SPACE_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Whitespace-only query",
+    "Search_Query": "'   '",
+    "Expected_Behavior": "Whitespace-only input is trimmed or rejected; no application error occurs."
+  },
+  {
+    "Data_ID": "NORESULT_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "No matching product",
+    "Search_Query": "nonexistent-product-xyz-987",
+    "Expected_Behavior": "Clear no-results state is displayed and page remains usable."
+  },
+  {
+    "Data_ID": "SPECIAL_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Special-character query",
+    "Search_Query": "@#$%^&*",
+    "Expected_Behavior": "Input is handled safely; no crash or broken layout occurs."
+  },
+  {
+    "Data_ID": "NUMERIC_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Numeric-only query",
+    "Search_Query": "1234567890",
+    "Expected_Behavior": "Application handles query gracefully and shows results or no-results state."
+  },
+  {
+    "Data_ID": "LONG_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Very long query",
+    "Search_Query": "300-character string",
+    "Expected_Behavior": "Input is safely accepted, limited or validated; page does not freeze."
+  },
+  {
+    "Data_ID": "TRIM_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Leading and trailing spaces",
+    "Search_Query": "'  diapers  '",
+    "Expected_Behavior": "Spaces are trimmed or handled consistently; results correspond to normalized query."
+  },
+  {
+    "Data_ID": "SECURITY_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "HTML/script-like input",
+    "Search_Query": "<script>alert(1)</script>",
+    "Expected_Behavior": "Input is treated as text; no script executes and no unsafe HTML is rendered."
+  },
+  {
+    "Data_ID": "SECURITY_02",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Path-like input",
+    "Search_Query": "baby/../../",
+    "Expected_Behavior": "Input is handled as a search term; no path traversal or server error is exposed."
+  },
+  {
+    "Data_ID": "BOUNDARY_01",
+    "Scenario": "TS_Search_04",
+    "Input_Type": "Embedded tab character",
+    "Search_Query": "baby[TAB]clothes",
+    "Expected_Behavior": "Input is normalized or safely rejected; application remains responsive."
+  },
+  {
+    "Data_ID": "UI_ALPHA_01",
+    "Scenario": "TS_Search_01",
+    "Input_Type": "Alphabetic input",
+    "Search_Query": "baby",
+    "Expected_Behavior": "Entered text appears correctly."
+  },
+  {
+    "Data_ID": "UI_NUM_01",
+    "Scenario": "TS_Search_01",
+    "Input_Type": "Numeric input",
+    "Search_Query": "12345",
+    "Expected_Behavior": "Control handles input; no UI crash occurs."
+  },
+  {
+    "Data_ID": "UI_SPEC_01",
+    "Scenario": "TS_Search_01",
+    "Input_Type": "Special characters",
+    "Search_Query": "@#$%",
+    "Expected_Behavior": "Input is handled safely; no script executes or layout breaks."
+  },
+  {
+    "Data_ID": "UI_XSS_01",
+    "Scenario": "TS_Search_01",
+    "Input_Type": "XSS negative input",
+    "Search_Query": "<script>alert(1)</script>",
+    "Expected_Behavior": "Input is treated safely as plain text; no alert executes."
+  },
+  {
+    "Data_ID": "FILTER_01",
+    "Scenario": "TS_Search_05",
+    "Input_Type": "Filter combination",
+    "Search_Query": "diapers|Pampers|500 to 1000",
+    "Expected_Behavior": "Products matching Pampers and 500 to 1000 price range are displayed."
+  },
+  {
+    "Data_ID": "FILTER_02",
+    "Scenario": "TS_Search_05",
+    "Input_Type": "Filter combination",
+    "Search_Query": "diapers|Huggies|250 to 500",
+    "Expected_Behavior": "Products matching Huggies and 250 to 500 price range are displayed."
+  },
+  {
+    "Data_ID": "FILTER_03",
+    "Scenario": "TS_Search_05",
+    "Input_Type": "Filter combination",
+    "Search_Query": "stroller|LuvLap|2000 to 3000",
+    "Expected_Behavior": "Products matching LuvLap and price range or clear no-results state."
+  },
+  {
+    "Data_ID": "FILTER_04",
+    "Scenario": "TS_Search_05",
+    "Input_Type": "Filter combination",
+    "Search_Query": "diapers|Babyhug|500 to 1000",
+    "Expected_Behavior": "Products matching Babyhug and 500 to 1000 price range are displayed."
+  },
+  {
+    "Data_ID": "FILTER_05",
+    "Scenario": "TS_Search_05",
+    "Input_Type": "Filter combination",
+    "Search_Query": "feeding bottle|Philips Avent|250 to 500",
+    "Expected_Behavior": "Products matching Philips Avent and price range or clear no-results state."
+  }
+]

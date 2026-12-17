@@ -1,0 +1,30 @@
+Data_ID,Scenario,Input_Type,Search_Query,Expected_Behavior
+VALID_01,TS_Search_02,Valid search term,baby diapers,Relevant diaper products are displayed.
+VALID_02,TS_Search_02,Valid search term,Pampers,Relevant Pampers brand/product results are displayed.
+VALID_03,TS_Search_02,Valid search term,baby clothing,Relevant baby clothing products are displayed.
+VALID_04,TS_Search_02,Valid search term,feeding bottle,Relevant feeding bottle products are displayed.
+VALID_05,TS_Search_02,Valid search term,toys,Relevant toy products are displayed.
+VALID_06,TS_Search_02,Valid search term,Johnson's baby,Relevant brand/product results are displayed.
+VALID_07,TS_Search_02,Valid search term,newborn essentials,Relevant newborn essentials are displayed.
+VALID_08,TS_Search_02,Valid search term,cotton frock,Relevant clothing products are displayed.
+VALID_09,TS_Search_02,Valid search term,stroller,Relevant stroller products are displayed.
+VALID_10,TS_Search_02,Valid search term,baby skincare,Relevant baby skincare products are displayed.
+EMPTY_01,TS_Search_04,Empty query,(blank),Empty query is not submitted as malformed search; validation appears or current page remains.
+SPACE_01,TS_Search_04,Whitespace-only query,'   ',Whitespace-only input is trimmed or rejected; no application error occurs.
+NORESULT_01,TS_Search_04,No matching product,nonexistent-product-xyz-987,Clear no-results state is displayed and page remains usable.
+SPECIAL_01,TS_Search_04,Special-character query,@#$%^&*,Input is handled safely; no crash or broken layout occurs.
+NUMERIC_01,TS_Search_04,Numeric-only query,1234567890,Application handles query gracefully and shows results or no-results state.
+LONG_01,TS_Search_04,Very long query,300-character string,"Input is safely accepted, limited or validated; page does not freeze."
+TRIM_01,TS_Search_04,Leading and trailing spaces,'  diapers  ',Spaces are trimmed or handled consistently; results correspond to normalized query.
+SECURITY_01,TS_Search_04,HTML/script-like input,<script>alert(1)</script>,Input is treated as text; no script executes and no unsafe HTML is rendered.
+SECURITY_02,TS_Search_04,Path-like input,baby/../../,Input is handled as a search term; no path traversal or server error is exposed.
+BOUNDARY_01,TS_Search_04,Embedded tab character,baby[TAB]clothes,Input is normalized or safely rejected; application remains responsive.
+UI_ALPHA_01,TS_Search_01,Alphabetic input,baby,Entered text appears correctly.
+UI_NUM_01,TS_Search_01,Numeric input,12345,Control handles input; no UI crash occurs.
+UI_SPEC_01,TS_Search_01,Special characters,@#$%,Input is handled safely; no script executes or layout breaks.
+UI_XSS_01,TS_Search_01,XSS negative input,<script>alert(1)</script>,Input is treated safely as plain text; no alert executes.
+FILTER_01,TS_Search_05,Filter combination,diapers|Pampers|500 to 1000,Products matching Pampers and 500 to 1000 price range are displayed.
+FILTER_02,TS_Search_05,Filter combination,diapers|Huggies|250 to 500,Products matching Huggies and 250 to 500 price range are displayed.
+FILTER_03,TS_Search_05,Filter combination,stroller|LuvLap|2000 to 3000,Products matching LuvLap and price range or clear no-results state.
+FILTER_04,TS_Search_05,Filter combination,diapers|Babyhug|500 to 1000,Products matching Babyhug and 500 to 1000 price range are displayed.
+FILTER_05,TS_Search_05,Filter combination,feeding bottle|Philips Avent|250 to 500,Products matching Philips Avent and price range or clear no-results state.
