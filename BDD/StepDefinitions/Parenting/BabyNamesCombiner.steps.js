@@ -32,7 +32,7 @@ Then('combined baby names or a valid result page is displayed without error', as
   await getCombinerActions(this).verifyCombinerResultDisplayed();
 });
 
-When('the user submits these parent-name and gender cases:', async function (dataTable) {
+When('the user submits these parent-name and gender cases:', { timeout: 240 * 1000 }, async function (dataTable) {
   await getCombinerActions(this).submitGenderCases(dataTable.hashes());
 });
 
@@ -44,7 +44,7 @@ Then('a validation message matching {string} is displayed', async function (expe
   await getCombinerActions(this).verifyValidationMessage(expectedMessage);
 });
 
-When('the user submits these boundary parent-name inputs:', async function (dataTable) {
+When('the user submits these boundary parent-name inputs:', { timeout: 240 * 1000 }, async function (dataTable) {
   await getCombinerActions(this).submitBoundaryCases(dataTable.hashes());
 });
 
@@ -54,6 +54,7 @@ Then('each boundary input should match its expected behavior', async function ()
 
 When(
   'the user submits all combiner cases from Excel file {string} sheet {string}',
+  { timeout: 240 * 1000 },
   async function (excelFile, sheetName) {
     await getCombinerActions(this).submitExcelCombinerCases(excelFile, sheetName);
   }

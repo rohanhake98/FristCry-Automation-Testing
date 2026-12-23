@@ -18,16 +18,16 @@ Feature: FirstCry Sidebar Filter Search Box Scenarios
     Then multiple visible options in "Search By Brand" should contain "baby"
 
   @TC_SUBF_09_03 @Negative
-  Scenario: TC_SUBF_09_03 Non-existent brand term shows No exact matches found
+  Scenario: TC_SUBF_09_03 Searching for an unknown brand shows a no-match message
     Given the guest user opens the Bath listing for sidebar search
     When the user types "zzzzz" into the "Search By Brand" sidebar search box
-    Then the "Search By Brand" section should show 0 options and "No exact matches found"
+    Then the "Search By Brand" section should show no brand options and display "No exact matches found"
 
   @TC_SUBF_09_04 @Negative
-  Scenario: TC_SUBF_09_04 Special characters in brand search show graceful empty state
+  Scenario: TC_SUBF_09_04 Typing symbols in brand search shows a no-match message
     Given the guest user opens the Bath listing for sidebar search
     When the user types "@@@###" into the "Search By Brand" sidebar search box
-    Then the "Search By Brand" section should show 0 options and "No exact matches found"
+    Then the "Search By Brand" section should show no brand options and display "No exact matches found"
 
   @TC_SUBF_09_05 @Boundary
   Scenario: TC_SUBF_09_05 Clearing brand search restores full list and 1-char filters immediately

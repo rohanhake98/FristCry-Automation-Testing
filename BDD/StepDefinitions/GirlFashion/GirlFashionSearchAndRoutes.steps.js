@@ -42,7 +42,7 @@ When('the user searches for the invalid keyword {string}', async function (keywo
 
 Then(
   'the application should handle the invalid search and document any DF_SEARCH_01 HTTP {int} error',
-  function () {
+  function (_statusCode) {
     getSearchActions(this).verifyInvalidSearchOutcome();
   }
 );
@@ -86,7 +86,7 @@ When('the user executes guest navigation from JSON data file {string}', async fu
   await getSearchActions(this).runGuestRoutesFromJson(jsonPath);
 });
 
-Then('all configured guest routes should return HTTP {int} with valid titles', function () {
+Then('all configured guest routes should return HTTP {int} with valid titles', function (_statusCode) {
   getSearchActions(this).verifyAllGuestRoutesPassed();
 });
 
@@ -97,6 +97,6 @@ When(
   }
 );
 
-Then('all Excel-configured guest routes should return HTTP {int} with valid titles', function () {
+Then('all Excel-configured guest routes should return HTTP {int} with valid titles', function (_statusCode) {
   getSearchActions(this).verifyAllGuestRoutesPassed();
 });

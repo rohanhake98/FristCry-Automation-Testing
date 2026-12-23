@@ -32,9 +32,9 @@ Then('the location modal and pincode input controls should be visible and enable
   await getLocationActions(this).verifyStaticLocationModalUI();
 });
 
-// === TC_LOC_01_03: Reject invalid and malicious pincode inputs safely ===
+// === TC_LOC_01_03: Reject invalid or unsafe pincode entries with a clear error message ===
 Then(
-  'invalid and XSS pincode inputs should show {string} without script execution',
+  'invalid or unsafe pincode entries should show {string} safely',
   async function (_expectedMsg) {
     await getLocationActions(this).verifyInvalidPincodesRejected([
       { value: 'abc!@#', useKeypress: true },
@@ -55,9 +55,9 @@ Then(
   }
 );
 
-// === TC_LOC_01_06: Whitespace pincode and closing modal preserves existing pincode ===
+// === TC_LOC_01_06: Blank spaces in pincode are rejected and closing the popup keeps the saved pincode ===
 Then(
-  'whitespace pincodes should fail validation and closing modal should keep {string}',
+  'blank-space pincodes should show an error and closing the popup should keep {string}',
   async function (baselinePincode) {
     await getLocationActions(this).verifyWhitespaceAndClosePreservesPincode(baselinePincode, [
       '      ',

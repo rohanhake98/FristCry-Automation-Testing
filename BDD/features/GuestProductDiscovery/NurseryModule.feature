@@ -7,10 +7,10 @@ Feature: FirstCry Nursery Module Scenarios
     Then Nursery search results should load with title "Crib" and show products
 
   @TC_NURSERY_11_02 @Negative
-  Scenario: TC_NURSERY_11_02 Garbage search shows fallback results without breaking the page
+  Scenario: TC_NURSERY_11_02 Searching an invalid Nursery keyword shows suggested products without breaking the page
     Given the guest user opens the Nursery page
     When the Nursery user searches for "qqqzzz999!!!"
-    Then Nursery fallback results should appear with status 200 and a working search box
+    Then suggested Nursery results should load cleanly with a working search box
 
   @TC_NURSERY_11_03 @Boundary
   Scenario: TC_NURSERY_11_03 Empty search shows a validation message and keeps the page

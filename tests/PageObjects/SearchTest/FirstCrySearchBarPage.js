@@ -14,10 +14,10 @@ class FirstCrySearchBarPage {
     this.searchIcon = page.locator('.search-button').first();
     this.searchError = page.locator('#search-error');
     this.suggestionContainer = page
-      .locator('#search_list, .srch-auto-suggest, ul.ui-autocomplete, .search-suggestions, #autosuggest')
+      .locator('#searchlist, #search_list, .srch-auto-suggest, ul.ui-autocomplete, .search-suggestions, #autosuggest')
       .first();
     this.suggestionItems = page.locator(
-      '#search_list li, .srch-auto-suggest li, ul.ui-autocomplete li, .search-suggestions li, #autosuggest li'
+      '#searchlist li, #search_list li, .srch-auto-suggest li, ul.ui-autocomplete li, .search-suggestions li, #autosuggest li'
     );
     this.productCards = page.locator('#maindiv .list_block');
     this.body = page.locator('body');

@@ -1,5 +1,5 @@
 Data_ID,Scenario,Input_Type,Search_Query,Expected_Behavior
-VALID_01,TS_Search_02,Valid search term,baby diapers,Relevant diaper products are displayed.
+VALID_01,TS_Search_02,Valid search diapers,Relevant diaper products are displayed.
 VALID_02,TS_Search_02,Valid search term,Pampers,Relevant Pampers brand/product results are displayed.
 VALID_03,TS_Search_02,Valid search term,baby clothing,Relevant baby clothing products are displayed.
 VALID_04,TS_Search_02,Valid search term,feeding bottle,Relevant feeding bottle products are displayed.

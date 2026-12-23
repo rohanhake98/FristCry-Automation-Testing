@@ -31,7 +31,14 @@ Then(
   }
 );
 
-// === TC_BATH_02: Garbage search shows Did you mean fallback without errors ===
+// === TC_BATH_02: Searching an invalid product keyword shows spelling suggestions without crashing ===
+Then(
+  'a {string} suggestion should appear for {string} and the page should load without errors',
+  async function (_fallbackLabel, queryPart) {
+    await getBathActions(this).verifyStrictGarbageFallback(queryPart);
+  }
+);
+
 Then(
   'fallback {string} should appear for query {string} with status 200 and no errors',
   async function (_fallbackLabel, queryPart) {

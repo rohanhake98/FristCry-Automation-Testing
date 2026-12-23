@@ -36,7 +36,7 @@ Then(
 
 // Shared by TC_SUBF_09_03 and TC_SUBF_09_04
 Then(
-  'the {string} section should show 0 options and {string}',
+  'the {string} section should show no brand options and display {string}',
   async function (placeholder, expectedMessage) {
     await getSubFilterActions(this).verifyNoMatchesState(placeholder, expectedMessage);
   }

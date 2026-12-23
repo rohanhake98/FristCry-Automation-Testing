@@ -75,10 +75,18 @@ class FirstCryBabyNamesCombinerActions extends BaseLibrary {
    * @param {string} [gender]
    */
   async enterParentsAndGender(parent1, parent2, gender = '') {
-    await this.fillText(this.combinerPage.parent1Input, String(parent1 ?? ''));
-    await this.fillText(this.combinerPage.parent2Input, String(parent2 ?? ''));
+    const p1 = String(parent1 ?? '');
+    const p2 = String(parent2 ?? '');
+    await this.fillText(this.combinerPage.parent1Input, p1);
+    await this.fillText(this.combinerPage.parent2Input, p2);
     if (String(gender || '').trim()) {
       await this.selectGender(gender);
+    }
+    if (p1 && (await this.getInputValue(this.combinerPage.parent1Input)) !== p1) {
+      await this.fillText(this.combinerPage.parent1Input, p1);
+    }
+    if (p2 && (await this.getInputValue(this.combinerPage.parent2Input)) !== p2) {
+      await this.fillText(this.combinerPage.parent2Input, p2);
     }
   }
 
@@ -98,8 +106,11 @@ class FirstCryBabyNamesCombinerActions extends BaseLibrary {
     const bodyText = await this.page.locator('body').innerText();
     expect(bodyText.trim().length).toBeGreaterThan(100);
     expect(bodyText).not.toMatch(/404 page not found|500 internal server error/i);
-    const errText = (await this.combinerPage.validationError.textContent().catch(() => '')) || '';
-    expect(errText.trim()).toBe('');
+    const errVisible = await this.combinerPage.validationError.isVisible().catch(() => false);
+    const errText = errVisible
+      ? ((await this.combinerPage.validationError.textContent().catch(() => '')) || '').trim()
+      : '';
+    expect(errText).toBe('');
   }
 
   /**

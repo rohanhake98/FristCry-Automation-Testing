@@ -89,7 +89,7 @@ class FirstCryGirlFashionProductCartActions extends FirstCryStoreActions {
    * @param {(pdp: import('@playwright/test').Page) => Promise<boolean>} predicate
    */
   async openFirstMatchingProduct(predicate) {
-    const total = Math.min(await this.productCartPage.productLinks.count(), 12);
+    const total = Math.min(await this.productCartPage.productLinks.count(), 20);
     for (let i = 0; i < total; i++) {
       await this.openProductByIndex(i);
       const pdp = this.getTargetPage();
@@ -100,7 +100,7 @@ class FirstCryGirlFashionProductCartActions extends FirstCryStoreActions {
       await pdp.close().catch(() => {});
       this.activePdpPage = null;
     }
-    throw new Error('No Girl Fashion product matched the requested size state in first 12 items');
+    throw new Error('No Girl Fashion product matched the requested size state in first 20 items');
   }
 
   /**
@@ -108,8 +108,13 @@ class FirstCryGirlFashionProductCartActions extends FirstCryStoreActions {
    * @param {string} ageSizeLabel
    */
   async openProductWithAvailableSize(ageSizeLabel) {
+    const ageFilter = this.productCartPage.subcategoryLink(ageSizeLabel);
+    if ((await ageFilter.count()) > 0) {
+      await clickFilterAndSettle(this.page, ageFilter, this.productCartPage.productCards).catch(() => {});
+    }
+
     const needle = ageSizeLabel.toLowerCase().includes('2-3')
-      ? /2\s*-\s*3\s*Y/i
+      ? /2\s*Y?\s*-\s*3\s*Y/i
       : new RegExp(ageSizeLabel, 'i');
     await this.openFirstMatchingProduct(async (pdp) => {
       const sizes = new FirstCryGirlFashionProductCartPage(pdp).pdpSizeOptions;
@@ -148,7 +153,8 @@ class FirstCryGirlFashionProductCartActions extends FirstCryStoreActions {
     const pdpObj = new FirstCryGirlFashionProductCartPage(pdp);
     this.initialCartCount = await this.readCartCountOnPage(pdp);
 
-    const target = pdpObj.pdpSizeOptions.filter({ hasText: sizeLabel }).first();
+    const sizeMatcher = /2\s*-\s*3\s*Y/i.test(sizeLabel) ? /2\s*Y?\s*-\s*3\s*Y/i : sizeLabel;
+    const target = pdpObj.pdpSizeOptions.filter({ hasText: sizeMatcher }).first();
     await target.waitFor({ state: 'visible', timeout: 15000 });
     await target.click();
     await pdp.waitForTimeout(400);

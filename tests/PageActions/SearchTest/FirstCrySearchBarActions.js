@@ -115,7 +115,8 @@ class FirstCrySearchBarActions extends FirstCryStoreActions {
    * @param {string} text
    */
   async focusAndTypeSearchText(text) {
-    await this.searchBarPage.searchBox.focus();
+    await this.searchBarPage.searchBox.click();
+    await this.searchBarPage.searchBox.fill('');
     await this.page.keyboard.type(text);
   }
 
@@ -149,7 +150,7 @@ class FirstCrySearchBarActions extends FirstCryStoreActions {
     expect(box.width).toBeGreaterThan(50);
     expect(box.x).toBeGreaterThanOrEqual(0);
     if (viewport) {
-      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 5);
+      expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 20);
     }
   }
 

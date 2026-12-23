@@ -11,14 +11,14 @@ Feature: FirstCry Gift Certificates Presets, Custom Amount Bounds, Themes and Gu
   Scenario: Verify custom amount validation from Excel by TC_ID and column table
     Given guest opens FirstCry Gift Certificates page
     Then Gift custom amounts match Excel details:
-      | excelFile             | sheetName   | tcId     | amountCol | validCol      | errCol        |
-      | firstcryTestData.xlsx | GiftAmounts | TC_04_01 | amount    | expectedValid | expectedError |
-      | firstcryTestData.xlsx | GiftAmounts | TC_04_02 | amount    | expectedValid | expectedError |
-      | firstcryTestData.xlsx | GiftAmounts | TC_04_03 | amount    | expectedValid | expectedError |
-      | firstcryTestData.xlsx | GiftAmounts | TC_04_04 | amount    | expectedValid | expectedError |
-      | firstcryTestData.xlsx | GiftAmounts | TC_04_05 | amount    | expectedValid | expectedError |
-      | firstcryTestData.xlsx | GiftAmounts | TC_04_06 | amount    | expectedValid | expectedError |
-      | firstcryTestData.xlsx | GiftAmounts | TC_04_07 | amount    | expectedValid | expectedError |
+      | excelFile                              | sheetName   | tcId     | amountCol | validCol      | errCol        |
+      | ToysAndGaming/firstcryTestData.xlsx    | GiftAmounts | TC_04_01 | amount    | expectedValid | expectedError |
+      | ToysAndGaming/firstcryTestData.xlsx    | GiftAmounts | TC_04_02 | amount    | expectedValid | expectedError |
+      | ToysAndGaming/firstcryTestData.xlsx    | GiftAmounts | TC_04_03 | amount    | expectedValid | expectedError |
+      | ToysAndGaming/firstcryTestData.xlsx    | GiftAmounts | TC_04_04 | amount    | expectedValid | expectedError |
+      | ToysAndGaming/firstcryTestData.xlsx    | GiftAmounts | TC_04_05 | amount    | expectedValid | expectedError |
+      | ToysAndGaming/firstcryTestData.xlsx    | GiftAmounts | TC_04_06 | amount    | expectedValid | expectedError |
+      | ToysAndGaming/firstcryTestData.xlsx    | GiftAmounts | TC_04_07 | amount    | expectedValid | expectedError |
 
   @Negative
   Scenario Outline: Verify non-numeric characters are blocked in Gift custom amount field

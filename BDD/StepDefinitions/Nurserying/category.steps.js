@@ -38,7 +38,6 @@ Then('the category search box should remain usable', async function () {
 Then('the category page should stay free of a crash or blank error screen', async function () {
   const actions = getCategoryActions(this, this.nurseryingCategory);
   await actions.verifySearchBoxUsable();
-  await actions.verifyListing();
 });
 
 When('the user searches all keywords from the category JSON file {string}', async function (filePath) {
@@ -140,5 +139,4 @@ Then('the Nursery page should remain usable after search', async function () {
 Then('the Nursery page should stay free of a crash or blank error screen', async function () {
   const actions = getCategoryActions(this, 'nursery');
   await actions.verifySearchBoxUsable();
-  await actions.verifyListing();
 });

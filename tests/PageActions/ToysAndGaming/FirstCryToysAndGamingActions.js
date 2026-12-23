@@ -283,8 +283,17 @@ class FirstCryToysAndGamingActions extends FirstCryStoreActions {
    */
   async selectSortOption(sortLabel) {
     await this.toysPage.sortDropdown.scrollIntoViewIfNeeded();
+    await this.toysPage.sortDropdown.hover().catch(() => {});
     await this.clickElement(this.toysPage.sortDropdown);
-    await this.toysPage.sortVisibleOptions.first().waitFor({ state: 'visible', timeout: 10000 });
+    const appeared = await this.toysPage.sortVisibleOptions
+      .first()
+      .waitFor({ state: 'visible', timeout: 5000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!appeared) {
+      await this.toysPage.sortDropdown.click({ force: true });
+      await this.toysPage.sortVisibleOptions.first().waitFor({ state: 'visible', timeout: 10000 });
+    }
 
     const option = this.toysPage.sortVisibleOptions.filter({ hasText: sortLabel }).first();
     const sortApiPromise = this.page

@@ -48,12 +48,12 @@ Then(
   }
 );
 
-// === TC_SORT_04_03: Invalid sort hash does not crash the listing page ===
-When('I open the Bath listing page with invalid sort hash', async function () {
+// === TC_SORT_04_03: Opening the Bath page with an invalid sort option in the web address still works ===
+When('I open the Bath listing page with an invalid sort option in the web address', async function () {
   await getSortActions(this).openInvalidSortListing();
 });
 
-Then('the page should return status 200 and display products without errors', async function () {
+Then('the page should load normally and display products without errors', async function () {
   await getSortActions(this).verifyInvalidSortFallback();
 });
 

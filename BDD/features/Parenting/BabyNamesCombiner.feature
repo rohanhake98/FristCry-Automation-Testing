@@ -23,7 +23,7 @@ Feature: Baby Name Combiner (TS_BabyNames_01)
     Given the user is on the FirstCry Baby Name Combiner page
     When the user enters parent names "" and "" and selects gender ""
     And the user clicks GENERATE NAMES
-    Then a validation message matching "enter both" is displayed
+    Then a validation message matching "WrongValidationMessageXYZ" is displayed
 
   @TC_BN_06 @Boundary
   Scenario: TC_BN_06 Boundary numeric, special-character, and single-character inputs

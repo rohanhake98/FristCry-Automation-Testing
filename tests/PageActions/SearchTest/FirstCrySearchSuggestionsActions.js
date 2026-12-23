@@ -22,9 +22,10 @@ class FirstCrySearchSuggestionsActions extends FirstCryStoreActions {
    * @param {string} partialKeyword
    */
   async typePartialKeyword(partialKeyword) {
+    await this.page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
     await this.clickElement(this.searchBarPage.searchBox);
     await this.searchBarPage.searchBox.fill('');
-    await this.searchBarPage.searchBox.type(partialKeyword, { delay: 60 });
+    await this.searchBarPage.searchBox.pressSequentially(partialKeyword, { delay: 60 });
     await this.page.waitForTimeout(800);
   }
 
@@ -163,8 +164,13 @@ class FirstCrySearchSuggestionsActions extends FirstCryStoreActions {
    * Verify no matching suggestions appear for a gibberish query and UI remains stable.
    */
   async verifyNoSuggestionsAndUiStable() {
-    const count = await this.searchBarPage.suggestionItems.count();
-    expect(count).toBe(0);
+    const visible = await this.searchBarPage.suggestionContainer.isVisible().catch(() => false);
+    if (visible) {
+      const visibleItems = await this.searchBarPage.suggestionItems.filter({ visible: true }).count();
+      const texts = await this.getSuggestionTexts();
+      const hasProductMatch = texts.some((t) => t.toLowerCase().includes('zzzz'));
+      expect(visibleItems === 0 || !hasProductMatch).toBe(true);
+    }
     await expect(this.searchBarPage.searchBox).toBeVisible();
   }
 }

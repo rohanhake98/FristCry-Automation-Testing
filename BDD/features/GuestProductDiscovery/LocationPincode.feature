@@ -13,9 +13,9 @@ Feature: FirstCry Location Selection and Pincode Validation
     Then the header should persist pincode "411048" after reloading the page
 
   @TC_LOC_01_03 @Negative
-  Scenario: TC_LOC_01_03 Reject invalid and malicious pincode inputs safely
+  Scenario: TC_LOC_01_03 Reject invalid or unsafe pincode entries with a clear error message
     Given the guest user opens FirstCry home for location check
-    Then invalid and XSS pincode inputs should show "Please enter correct Pincode" without script execution
+    Then invalid or unsafe pincode entries should show "Please enter correct Pincode" safely
 
   @TC_LOC_01_04 @Boundary
   Scenario: TC_LOC_01_04 Validate pincode character length limits 0, 5, 7, and 6 digits
@@ -36,9 +36,9 @@ Feature: FirstCry Location Selection and Pincode Validation
       | Chennai   | 600001  |
 
   @TC_LOC_01_06 @Negative
-  Scenario: TC_LOC_01_06 Whitespace pincode is rejected and closing modal preserves existing pincode
+  Scenario: TC_LOC_01_06 Blank spaces in pincode are rejected and closing the popup keeps the saved pincode
     Given the guest user opens FirstCry home for location check
-    Then whitespace pincodes should fail validation and closing modal should keep "411048"
+    Then blank-space pincodes should show an error and closing the popup should keep "411048"
 
   @TC_LOC_01_07 @DeliberateFail
   Scenario: TC_LOC_01_07 Deliberate failure on mismatched persisted delivery pincode

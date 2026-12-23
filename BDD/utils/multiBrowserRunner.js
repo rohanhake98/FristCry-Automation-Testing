@@ -1,7 +1,7 @@
 const fs = require('fs');
 const { spawn } = require('child_process');
 const path = require('path');
-const { generateAllureReports } = require('./allureReportGenerator');
+const { generateExtentReports } = require('./extentReportGenerator');
 
 const DEFAULT_BROWSERS = ['chromium', 'firefox', 'webkit'];
 
@@ -14,9 +14,7 @@ const DEFAULT_BROWSERS = ['chromium', 'firefox', 'webkit'];
 function runBrowserSuite(browserName, extraArgs) {
   return new Promise((resolve) => {
     const reportDir = path.resolve(process.cwd(), 'reports', browserName);
-    const allureResultsDir = path.join(reportDir, 'allure-results');
-    fs.rmSync(allureResultsDir, { recursive: true, force: true });
-    fs.mkdirSync(allureResultsDir, { recursive: true });
+    fs.mkdirSync(reportDir, { recursive: true });
 
     const cucumberCli = path.resolve(
       process.cwd(),
@@ -55,21 +53,21 @@ function runBrowserSuite(browserName, extraArgs) {
   const results = await Promise.all(browsers.map((browser) => runBrowserSuite(browser, extraArgs)));
   const failed = results.filter((r) => r.code !== 0);
 
-  let allureSummary = null;
+  let extentSummary = null;
   try {
-    allureSummary = generateAllureReports();
+    extentSummary = generateExtentReports({ mode: 'passed' });
   } catch (err) {
-    console.error('[Allure] Report generation failed:', err.message);
+    console.error('[Extent] Report generation failed:', err.message);
   }
 
   console.log('\n[MultiBrowser] Summary:');
   for (const r of results) {
     console.log(
-      `  - ${r.browserName}: ${r.code === 0 ? 'PASSED' : `FAILED (exit ${r.code})`} (reports/${r.browserName}/cucumber-report.html | reports/${r.browserName}/allure-report/index.html)`
+      `  - ${r.browserName}: ${r.code === 0 ? 'PASSED' : `FAILED (exit ${r.code})`} (reports/${r.browserName}/cucumber-report.html)`
     );
   }
-  if (allureSummary?.combinedReportDir) {
-    console.log('  - combined Allure report: reports/allure-report/index.html');
+  if (extentSummary?.passed?.outputRoot) {
+    console.log('  - Extent Passed report: reports/extent-passed/index.html');
   }
 
   process.exit(failed.length > 0 ? 1 : 0);

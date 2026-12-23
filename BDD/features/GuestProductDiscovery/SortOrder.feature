@@ -15,9 +15,9 @@ Feature: FirstCry Bath Sorting Accuracy Scenarios
     Then the URL hash should contain "sort=PriceHighToLow" and the top 5 prices should be descending
 
   @TC_SORT_04_03 @Negative
-  Scenario: TC_SORT_04_03 Invalid sort hash does not crash the listing page
-    When I open the Bath listing page with invalid sort hash
-    Then the page should return status 200 and display products without errors
+  Scenario: TC_SORT_04_03 Opening the Bath page with an invalid sort option in the web address still works
+    When I open the Bath listing page with an invalid sort option in the web address
+    Then the page should load normally and display products without errors
 
   @TC_SORT_04_04 @Boundary
   Scenario: TC_SORT_04_04 Price sorting works accurately on a 3-item filtered set

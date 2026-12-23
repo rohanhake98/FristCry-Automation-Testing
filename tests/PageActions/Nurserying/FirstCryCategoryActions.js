@@ -15,7 +15,12 @@ class FirstCryCategoryActions extends FirstCryStoreActions {
     const response = await this.navigateTo(this.categoryUrl);
     this.lastStatus = response ? response.status() : null;
     expect(this.lastStatus, `${this.categoryName} page should return HTTP 200`).toBe(200);
-    await this.categoryPage.productCards.first().waitFor({ state: 'visible', timeout: 15000 });
+    if (this.categoryUrl.includes('/boutiques')) {
+      await this.categoryPage.searchBox.waitFor({ state: 'visible', timeout: 15000 });
+      await this.page.locator('img').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+    } else {
+      await this.categoryPage.productCards.first().waitFor({ state: 'visible', timeout: 15000 });
+    }
   }
 
   async search(keyword) {
@@ -23,6 +28,11 @@ class FirstCryCategoryActions extends FirstCryStoreActions {
   }
 
   async verifyListing() {
+    if (this.categoryUrl.includes('/boutiques')) {
+      const boutiqueVisuals = await this.page.locator('a[href*="boutique"] img, .list_block, .b_list, img').count();
+      expect(boutiqueVisuals).toBeGreaterThan(0);
+      return;
+    }
     expect(await this.categoryPage.productCards.count()).toBeGreaterThan(0);
   }
 

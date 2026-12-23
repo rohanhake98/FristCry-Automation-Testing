@@ -8,10 +8,10 @@ Feature: FirstCry Bath Module Scenarios
     Then search results should load with title "Cetaphil" and show products
 
   @TC_BATH_02 @Negative
-  Scenario: TC_BATH_02 Garbage search shows Did you mean fallback without errors
+  Scenario: TC_BATH_02 Searching an invalid product keyword shows spelling suggestions without crashing
     Given the guest user opens the Bath page
     When the user searches for "zzzqqq123!!@@"
-    Then fallback "Did you mean" should appear for query "zzzqqq123" with status 200 and no errors
+    Then a "Did you mean" suggestion should appear for "zzzqqq123" and the page should load without errors
 
   @TC_BATH_03 @Boundary
   Scenario: TC_BATH_03 Empty search shows a validation message and keeps the page

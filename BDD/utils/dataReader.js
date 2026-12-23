@@ -127,6 +127,36 @@ function readJsonFile(relativePath) {
 }
 
 /**
+ * Split a single CSV line respecting double-quoted fields containing commas.
+ * @param {string} line
+ * @returns {string[]}
+ */
+function parseCsvLine(line) {
+  const cells = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      cells.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
+/**
  * Read a CSV file relative to the project root and return trimmed non-empty lines.
  * @param {string} relativePath
  * @returns {{ headers: string[], rows: string[][] }}
@@ -145,8 +175,8 @@ function readCsvRows(relativePath) {
 
   const [headerLine, ...dataLines] = lines;
   return {
-    headers: headerLine.split(',').map((cell) => cell.trim()),
-    rows: dataLines.map((line) => line.split(',').map((cell) => cell.trim())),
+    headers: parseCsvLine(headerLine),
+    rows: dataLines.map((line) => parseCsvLine(line)),
   };
 }
 

@@ -31,9 +31,9 @@ Then(
   }
 );
 
-// === TC_NURSERY_11_02: Garbage search shows fallback results without breaking the page ===
+// === TC_NURSERY_11_02: Searching an invalid Nursery keyword shows suggested products without breaking the page ===
 Then(
-  'Nursery fallback results should appear with status 200 and a working search box',
+  'suggested Nursery results should load cleanly with a working search box',
   async function () {
     await getNurseryActions(this).verifyFallbackSearchResults();
   }
